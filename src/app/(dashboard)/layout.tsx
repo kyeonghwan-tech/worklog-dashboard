@@ -37,6 +37,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     { href: '/', label: '대시보드', icon: '📊' },
     { href: '/logs', label: '업무일지', icon: '📋' },
     { href: '/logs/new', label: '일지 작성', icon: '✏️' },
+    { href: '/announcements', label: '공지사항', icon: '📢' },
+    { href: '/projects', label: '도서 현황', icon: '📚' },
     ...(session?.user.role === 'ADMIN'
       ? [
           { href: '/calendar', label: '캘린더', icon: '📅' },

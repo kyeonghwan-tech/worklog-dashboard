@@ -26,6 +26,8 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         )
         if (!valid) return null
 
+        if (user.status !== 'ACTIVE') return null
+
         return { id: user.id, name: user.name, email: user.email, role: user.role }
       },
     }),

@@ -8,7 +8,7 @@ export async function GET() {
   if (!session) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
   const users = await prisma.user.findMany({
-    select: { id: true, name: true, email: true, role: true, department: true, createdAt: true },
+    select: { id: true, name: true, email: true, role: true, department: true, status: true, annualLeaveDays: true, createdAt: true },
     orderBy: { name: 'asc' },
   })
   return NextResponse.json(users)

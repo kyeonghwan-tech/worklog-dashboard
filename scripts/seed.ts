@@ -10,26 +10,46 @@ const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL! })
 const prisma = new PrismaClient({ adapter })
 
 async function main() {
+  // admin@hanbit.co.kr - update status to ACTIVE if exists, create if not
   const existing = await prisma.user.findUnique({ where: { email: 'admin@hanbit.co.kr' } })
   if (existing) {
-    console.log('관리자 계정이 이미 존재합니다.')
-    return
+    await prisma.user.update({ where: { email: 'admin@hanbit.co.kr' }, data: { status: 'ACTIVE' } })
+    console.log('✅ admin@hanbit.co.kr status updated to ACTIVE')
+  } else {
+    const hashed = await bcrypt.hash('hanbit1234!', 12)
+    await prisma.user.create({
+      data: {
+        name: '신지원',
+        email: 'admin@hanbit.co.kr',
+        password: hashed,
+        role: 'ADMIN',
+        department: '편집부',
+        status: 'ACTIVE',
+      },
+    })
+    console.log('✅ admin@hanbit.co.kr 생성 완료')
   }
 
-  const hashed = await bcrypt.hash('hanbit1234!', 12)
-  await prisma.user.create({
-    data: {
-      name: '신지원',
-      email: 'admin@hanbit.co.kr',
-      password: hashed,
-      role: 'ADMIN',
-      department: '편집부',
-    },
-  })
-  console.log('✅ 관리자 계정 생성 완료')
-  console.log('   이메일: admin@hanbit.co.kr')
-  console.log('   비밀번호: hanbit1234!')
-  console.log('   ⚠️  로그인 후 반드시 비밀번호를 변경해주세요.')
+  // eyeykk@naver.com
+  const existing2 = await prisma.user.findUnique({ where: { email: 'eyeykk@naver.com' } })
+  if (existing2) {
+    await prisma.user.update({ where: { email: 'eyeykk@naver.com' }, data: { status: 'ACTIVE' } })
+    console.log('✅ eyeykk@naver.com status updated to ACTIVE')
+  } else {
+    const hashed2 = await bcrypt.hash('hanbit1234!', 12)
+    await prisma.user.create({
+      data: {
+        name: '관리자',
+        email: 'eyeykk@naver.com',
+        password: hashed2,
+        role: 'ADMIN',
+        status: 'ACTIVE',
+      },
+    })
+    console.log('✅ eyeykk@naver.com 생성 완료')
+    console.log('   이메일: eyeykk@naver.com')
+    console.log('   비밀번호: hanbit1234!')
+  }
 }
 
 main()

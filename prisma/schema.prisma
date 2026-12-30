@@ -8,18 +8,22 @@ datasource db {
 }
 
 model User {
-  id            String         @id @default(cuid())
-  name          String
-  email         String         @unique
-  password      String
-  role          Role           @default(MEMBER)
-  department    String?
-  createdAt     DateTime       @default(now())
-  updatedAt     DateTime       @updatedAt
-  workLogs      WorkLog[]
-  comments      Comment[]
-  absences      Absence[]
-  notifications Notification[]
+  id              String         @id @default(cuid())
+  name            String
+  email           String         @unique
+  password        String
+  role            Role           @default(MEMBER)
+  department      String?
+  status          UserStatus     @default(PENDING)
+  annualLeaveDays Int            @default(15)
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+  workLogs        WorkLog[]
+  comments        Comment[]
+  absences        Absence[]
+  notifications   Notification[]
+  announcements   Announcement[]
+  bookProjects    BookProject[]  @relation("BookEditor")
 }
 
 model WorkLog {
@@ -66,6 +70,30 @@ model Notification {
   createdAt DateTime @default(now())
 }
 
+model Announcement {
+  id        String   @id @default(cuid())
+  title     String
+  content   String
+  isPinned  Boolean  @default(false)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model BookProject {
+  id        String            @id @default(cuid())
+  title     String
+  author    String?
+  editorId  String?
+  editor    User?             @relation("BookEditor", fields: [editorId], references: [id])
+  status    BookProjectStatus @default(PLANNING)
+  deadline  String?
+  memo      String?
+  createdAt DateTime          @default(now())
+  updatedAt DateTime          @updatedAt
+}
+
 enum Role {
   ADMIN
   MEMBER
@@ -80,4 +108,20 @@ enum AbsenceType {
   FULL_DAY
   HALF_DAY_AM
   HALF_DAY_PM
+}
+
+enum UserStatus {
+  PENDING
+  ACTIVE
+  REJECTED
+}
+
+enum BookProjectStatus {
+  PLANNING
+  MANUSCRIPT
+  EDITING
+  DESIGN
+  PRODUCTION
+  PUBLISHED
+  CANCELLED
 }
