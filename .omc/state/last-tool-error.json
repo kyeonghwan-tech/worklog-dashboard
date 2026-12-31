@@ -1,7 +1,0 @@
-{
-  "tool_name": "Bash",
-  "tool_input_preview": "{\"command\":\"cd \\\"C:\\\\Users\\\\user\\\\OneDrive\\\\문서\\\\cdl\\\\worklog-dashboard\\\" && npx prisma generate 2>&1 && echo \\\"---SEED---\\\" && npx ts-node --project tsconfig.json scripts/seed.ts 2>&1\",\"timeout\":12000...",
-  "error": "Exit code 1\n◇ injected env (19) from .env.local // tip: ◈ encrypted .env [www.dotenvx.com]\n◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]\nLoaded Prisma config from prisma.config.ts.\n\nPrisma schema loaded from prisma\\schema.prisma.\n\n✔ Generated Prisma Client (7.8.0) to .\\src\\generated\\prisma in 131ms\n\n---SEED---\nnpm warn exec The following package was not found and will be installed: ts-node@10.9.2\n(node:13888) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file...",
-  "timestamp": "2026-12-30T10:54:16.683Z",
-  "retry_count": 1
-}

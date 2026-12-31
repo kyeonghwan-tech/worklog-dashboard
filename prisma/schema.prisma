@@ -8,22 +8,26 @@ datasource db {
 }
 
 model User {
-  id              String         @id @default(cuid())
-  name            String
-  email           String         @unique
-  password        String
-  role            Role           @default(MEMBER)
-  department      String?
-  status          UserStatus     @default(PENDING)
-  annualLeaveDays Int            @default(15)
-  createdAt       DateTime       @default(now())
-  updatedAt       DateTime       @updatedAt
-  workLogs        WorkLog[]
-  comments        Comment[]
-  absences        Absence[]
-  notifications   Notification[]
-  announcements   Announcement[]
-  bookProjects    BookProject[]  @relation("BookEditor")
+  id                 String           @id @default(cuid())
+  name               String
+  email              String           @unique
+  password           String
+  role               Role             @default(MEMBER)
+  department         String?
+  position           Position?
+  status             UserStatus       @default(PENDING)
+  annualLeaveDays    Int              @default(15)
+  createdAt          DateTime         @default(now())
+  updatedAt          DateTime         @updatedAt
+  workLogs           WorkLog[]
+  comments           Comment[]
+  absences           Absence[]
+  notifications      Notification[]
+  announcements      Announcement[]
+  bookProjects       BookProject[]    @relation("BookEditor")
+  calendarEvents     CalendarEvent[]
+  overtimeRequests   OvertimeRequest[]
+  createdInvitations Invitation[]     @relation("InvitationCreator")
 }
 
 model WorkLog {
@@ -94,6 +98,41 @@ model BookProject {
   updatedAt DateTime          @updatedAt
 }
 
+model CalendarEvent {
+  id           String       @id @default(cuid())
+  title        String
+  date         String
+  description  String?
+  calendarType CalendarType @default(WORKLOG_CAL)
+  userId       String
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+}
+
+model OvertimeRequest {
+  id          String         @id @default(cuid())
+  date        String
+  endTime     String
+  workContent String
+  status      OvertimeStatus @default(PENDING)
+  userId      String
+  user        User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+}
+
+model Invitation {
+  id          String   @id @default(cuid())
+  email       String
+  token       String   @unique @default(cuid())
+  used        Boolean  @default(false)
+  createdById String
+  createdBy   User     @relation("InvitationCreator", fields: [createdById], references: [id])
+  expiresAt   DateTime
+  createdAt   DateTime @default(now())
+}
+
 enum Role {
   ADMIN
   MEMBER
@@ -124,4 +163,26 @@ enum BookProjectStatus {
   PRODUCTION
   PUBLISHED
   CANCELLED
+}
+
+enum Position {
+  TEAM_LEADER
+  DIRECTOR
+  DEPUTY_DIRECTOR
+  MANAGER
+  ASSISTANT_MANAGER
+  CHIEF
+  STAFF
+}
+
+enum CalendarType {
+  WORKLOG_CAL
+  PURCHASE_ORDER
+  ANNUAL_LEAVE
+}
+
+enum OvertimeStatus {
+  PENDING
+  APPROVED
+  REJECTED
 }

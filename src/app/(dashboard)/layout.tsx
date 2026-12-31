@@ -39,11 +39,10 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     { href: '/logs/new', label: '일지 작성', icon: '✏️' },
     { href: '/announcements', label: '공지사항', icon: '📢' },
     { href: '/projects', label: '도서 현황', icon: '📚' },
+    { href: '/calendar', label: '캘린더', icon: '📅' },
+    { href: '/overtime', label: '야근 신청', icon: '🌙' },
     ...(session?.user.role === 'ADMIN'
-      ? [
-          { href: '/calendar', label: '캘린더', icon: '📅' },
-          { href: '/admin', label: '팀원 관리', icon: '👥' },
-        ]
+      ? [{ href: '/admin', label: '팀원 관리', icon: '👥' }]
       : []),
     { href: '/profile', label: '내 정보', icon: '👤' },
   ]

@@ -22,6 +22,7 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
   if (isAdmin && body.name) data.name = body.name
   if (isAdmin && body.department !== undefined) data.department = body.department
   if (isAdmin && body.status) data.status = body.status
+  if (isAdmin && body.position !== undefined) data.position = body.position || null
   if (body.password) {
     data.password = await bcrypt.hash(body.password, 12)
   }
@@ -29,7 +30,7 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
   const user = await prisma.user.update({
     where: { id },
     data,
-    select: { id: true, name: true, email: true, role: true, department: true, status: true },
+    select: { id: true, name: true, email: true, role: true, department: true, position: true, status: true },
   })
   return NextResponse.json(user)
 }

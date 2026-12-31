@@ -30,24 +30,24 @@ async function main() {
     console.log('✅ admin@hanbit.co.kr 생성 완료')
   }
 
-  // eyeykk@naver.com
-  const existing2 = await prisma.user.findUnique({ where: { email: 'eyeykk@naver.com' } })
+  // eyeykkk@naver.com
+  const existing2 = await prisma.user.findUnique({ where: { email: 'eyeykkk@naver.com' } })
   if (existing2) {
-    await prisma.user.update({ where: { email: 'eyeykk@naver.com' }, data: { status: 'ACTIVE' } })
-    console.log('✅ eyeykk@naver.com status updated to ACTIVE')
+    await prisma.user.update({ where: { email: 'eyeykkk@naver.com' }, data: { status: 'ACTIVE' } })
+    console.log('✅ eyeykkk@naver.com status updated to ACTIVE')
   } else {
     const hashed2 = await bcrypt.hash('hanbit1234!', 12)
     await prisma.user.create({
       data: {
         name: '관리자',
-        email: 'eyeykk@naver.com',
+        email: 'eyeykkk@naver.com',
         password: hashed2,
         role: 'ADMIN',
         status: 'ACTIVE',
       },
     })
-    console.log('✅ eyeykk@naver.com 생성 완료')
-    console.log('   이메일: eyeykk@naver.com')
+    console.log('✅ eyeykkk@naver.com 생성 완료')
+    console.log('   이메일: eyeykkk@naver.com')
     console.log('   비밀번호: hanbit1234!')
   }
 }
